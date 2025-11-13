@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-web-service
+  namespace: default
+  labels:
+    app: my-web-service
+    team: platform
+    component: frontend
+  annotations:
+    description: Sample web service configuration
+    maintainer: platform-team@example.com
+spec:
+  selector:
+    app: my-web-service
+  ports:
+  - port: 80
+    targetPort: 80
+    protocol: TCP
+  type: ClusterIP
