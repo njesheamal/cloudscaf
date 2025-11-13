@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-web-service
+  namespace: default
+  labels:
+    app: my-web-service
+    team: platform
+    component: frontend
+  annotations:
+    description: Sample web service configuration
+    maintainer: platform-team@example.com
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-web-service
+  template:
+    metadata:
+      labels:
+        app: my-web-service
+        team: platform
+        component: frontend
+    spec:
+      containers:
+      - name: my-web-service
+        image: nginx:1.21
+        ports:
+        - containerPort: 80
+          protocol: TCP
+        env:
+        - name: APP_NAME
+          value: My Web Service
+        - name: APP_VERSION
+          value: 1.0.0
+        - name: DATABASE_URL
+          value: postgres://db:5432/myapp
+        resources:
+          limits:
+            cpu: 200m
+            memory: 256Mi

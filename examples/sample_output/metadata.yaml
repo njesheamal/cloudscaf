@@ -1,0 +1,14 @@
+name: my-web-service
+version: '1.21'
+namespace: default
+image: nginx:1.21
+replicas: 1
+port: 80
+protocol: TCP
+labels:
+  app: my-web-service
+  team: platform
+  component: frontend
+annotations:
+  description: Sample web service configuration
+  maintainer: platform-team@example.com

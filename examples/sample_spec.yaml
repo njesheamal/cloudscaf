@@ -1,0 +1,53 @@
+# Sample Service Specification
+
+# Basic service information
+name: my-web-service
+image: nginx
+version: "1.21"
+port: 80
+protocol: TCP
+namespace: default
+
+# Resource configuration
+resources:
+  cpu: "200m"
+  memory: "256Mi"
+
+# Environment variables
+environment:
+  APP_NAME: "My Web Service"
+  APP_VERSION: "1.0.0"
+  DATABASE_URL: "postgres://db:5432/myapp"
+
+# Labels
+labels:
+  app: my-web-service
+  team: platform
+  component: frontend
+
+# Annotations
+annotations:
+  description: "Sample web service configuration"
+  maintainer: "platform-team@example.com"
+
+# Health check configuration
+health_check:
+  path: /health
+  port: 80
+  initial_delay: 10
+  period: 30
+
+# Volumes (if needed)
+volumes:
+  - name: config
+    configMap:
+      name: app-config
+  - name: secrets
+    secret:
+      secretName: app-secrets
+
+# ConfigMaps and Secrets
+config_maps:
+  - app-config
+secrets:
+  - app-secrets
