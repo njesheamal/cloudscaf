@@ -1,0 +1,13 @@
+name: my-web-app
+service_type: web
+provider: kubernetes
+created_by: cloudscaf
+version: 0.1.0
+configuration:
+  replicas: 3
+  port: 8080
+  image: nginx:1.21-alpine
+metadata:
+  description: Sample web application
+  version: 1.0.0
+  maintainer: platform-team@example.com
