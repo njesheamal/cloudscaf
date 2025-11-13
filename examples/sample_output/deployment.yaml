@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-web-app
+  labels:
+    app: my-web-app
+    team: platform
+    tier: frontend
+    environment: production
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: my-web-app
+  template:
+    metadata:
+      labels:
+        app: my-web-app
+        team: platform
+        tier: frontend
+        environment: production
+    spec:
+      containers:
+      - name: my-web-app
+        image: nginx:1.21-alpine
+        ports:
+        - containerPort: 8080
+        env:
+        - name: ENV
+          value: production
+        - name: LOG_LEVEL
+          value: info
+        - name: DATABASE_HOST
+          value: postgres.default.svc.cluster.local
+        - name: DATABASE_PORT
+          value: '5432'
+        resources:
+          requests:
+            memory: 128Mi
+            cpu: 100m
+          limits:
+            memory: 256Mi
+            cpu: 200m

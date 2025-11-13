@@ -1,0 +1,26 @@
+name: my-web-app
+service_type: web
+provider: kubernetes
+replicas: 3
+port: 8080
+image: nginx:1.21-alpine
+environment:
+  ENV: production
+  LOG_LEVEL: info
+  DATABASE_HOST: postgres.default.svc.cluster.local
+  DATABASE_PORT: "5432"
+resources:
+  requests:
+    memory: 128Mi
+    cpu: 100m
+  limits:
+    memory: 256Mi
+    cpu: 200m
+labels:
+  team: platform
+  tier: frontend
+  environment: production
+metadata:
+  description: Sample web application
+  version: 1.0.0
+  maintainer: platform-team@example.com

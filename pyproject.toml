@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloudscaf"
+version = "0.1.0"
+description = "A Python CLI tool that generates opinionated, ready-to-edit config files for cloud services"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "cloudscaf contributors"}
+]
+keywords = ["cloud", "config", "scaffold", "cli", "kubernetes", "aws", "gcp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Code Generators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "click>=8.0.0",
+    "pyyaml>=6.0",
+    "jsonschema>=4.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+cloudscaf = "cloudscaf.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/njesheamal/cloudscaf"
+Repository = "https://github.com/njesheamal/cloudscaf"
+
+[tool.setuptools]
+packages = ["cloudscaf"]
+
+[tool.setuptools.package-data]
+cloudscaf = ["templates/*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py38']
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
